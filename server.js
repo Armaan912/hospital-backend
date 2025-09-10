@@ -16,9 +16,7 @@ const app = express();
 
 // CORS Configuration
 const allowedOrigins = [
-  'https://hospital-frontend-neon-ten.vercel.app',
-  'http://localhost:3000',
-  'http://127.0.0.1:3000'
+  'https://hospital-frontend-neon-ten.vercel.app'
 ];
 const corsOptions = {
   origin: (origin, callback) => {

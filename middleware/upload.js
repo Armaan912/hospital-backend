@@ -2,13 +2,16 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 import crypto from "crypto";
+import { fileURLToPath } from "url";
 import { config } from '../config/config.js';
 
 // More flexible uploader that handles any field
 export const hospitalFlexibleUploader = multer({
 	storage: multer.diskStorage({
 		destination: (req, file, cb) => {
-			const dir = path.join(process.cwd(), "uploads", "hospitals");
+			const __filename = fileURLToPath(import.meta.url);
+			const __dirname = path.dirname(__filename);
+			const dir = path.join(__dirname, "..", "uploads", "hospitals");
 			fs.mkdirSync(dir, { recursive: true });
 			cb(null, dir);
 		},
