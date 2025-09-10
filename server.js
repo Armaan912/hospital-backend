@@ -15,16 +15,27 @@ const __dirname = path.dirname(__filename);
 const app = express();
 
 // CORS Configuration
+const allowedOrigins = [
+  'https://hospital-frontend-neon-ten.vercel.app',
+  'http://localhost:3000',
+  'http://127.0.0.1:3000'
+];
 const corsOptions = {
-  origin: config.CORS_ORIGIN,
+  origin: (origin, callback) => {
+    if (!origin) return callback(null, true);
+    if (allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(null, false);
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
-  optionsSuccessStatus: 200
+  optionsSuccessStatus: 204
 };
 
 // Middleware
 app.use(cors(corsOptions));
+// Ensure preflight requests are handled to prevent 405 on POST/PUT from browsers
+app.options('*', cors(corsOptions));
 // Suppress noisy Socket.IO probe requests from logs (no socket.io in this app)
 app.use(morgan('dev', {
   skip: (req) => req.url.startsWith('/socket.io')

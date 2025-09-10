@@ -10,5 +10,5 @@ export const config = {
   UPLOAD_BASE_PATH: 'uploads',
   UPLOAD_MAX_FILE_SIZE: 20 * 1024 * 1024,
   
-  CORS_ORIGIN: process.env.CORS_ORIGIN || 'hospital-frontend-neon-ten.vercel.app'
+  CORS_ORIGIN: process.env.CORS_ORIGIN || 'https://hospital-frontend-neon-ten.vercel.app'
 };
