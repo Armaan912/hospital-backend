@@ -204,6 +204,10 @@ export const createHospital = async (req, res) => {
       parseFormDataField(data, 'location');
       parseFormDataField(data, 'sizeAndCapacity');
       parseFormDataField(data, 'departments');
+      // Parse multi-selects sent as JSON strings
+      parseFormDataField(data, 'clinicType');
+      parseFormDataField(data, 'typeOfCare');
+      parseFormDataField(data, 'ageGroup');
       // New structured fields
       parseFormDataField(data, 'featureAndFacts');
       parseFormDataField(data, 'faq');
@@ -217,6 +221,10 @@ export const createHospital = async (req, res) => {
     if (data.departments && Array.isArray(data.departments)) {
       data.totalDoctors = calculateTotalDoctors(data.departments);
     }
+    // Normalize multi-selects to comma-separated strings for display
+    if (Array.isArray(data.clinicType)) data.clinicType = data.clinicType.join(', ');
+    if (Array.isArray(data.typeOfCare)) data.typeOfCare = data.typeOfCare.join(', ');
+    if (Array.isArray(data.ageGroup)) data.ageGroup = data.ageGroup.join(', ');
     if (Array.isArray(data.primaryFocus)) {
       data.primaryFocus = data.primaryFocus.join(', ');
     }
@@ -277,6 +285,10 @@ export const updateHospital = async (req, res) => {
       parseFormDataField(data, 'location');
       parseFormDataField(data, 'sizeAndCapacity');
       parseFormDataField(data, 'departments');
+      // Parse multi-selects sent as JSON strings
+      parseFormDataField(data, 'clinicType');
+      parseFormDataField(data, 'typeOfCare');
+      parseFormDataField(data, 'ageGroup');
       // New structured fields
       parseFormDataField(data, 'featureAndFacts');
       parseFormDataField(data, 'faq');
@@ -290,6 +302,10 @@ export const updateHospital = async (req, res) => {
     if (data.departments && Array.isArray(data.departments)) {
       data.totalDoctors = calculateTotalDoctors(data.departments);
     }
+    // Normalize multi-selects to comma-separated strings for display
+    if (Array.isArray(data.clinicType)) data.clinicType = data.clinicType.join(', ');
+    if (Array.isArray(data.typeOfCare)) data.typeOfCare = data.typeOfCare.join(', ');
+    if (Array.isArray(data.ageGroup)) data.ageGroup = data.ageGroup.join(', ');
     if (Array.isArray(data.primaryFocus)) {
       data.primaryFocus = data.primaryFocus.join(', ');
     }
