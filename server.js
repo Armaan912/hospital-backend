@@ -34,8 +34,17 @@ const corsOptions = {
 
 // Middleware
 app.use(cors(corsOptions));
-// Ensure preflight requests are handled to prevent 405 on POST/PUT from browsers
-app.options('*', cors(corsOptions));
+// Handle all CORS preflight requests in Express 5 (avoid path-to-regexp wildcard)
+app.use((req, res, next) => {
+  if (req.method === 'OPTIONS') {
+    res.header('Access-Control-Allow-Origin', req.headers.origin || '*');
+    res.header('Access-Control-Allow-Credentials', 'true');
+    res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,PATCH,OPTIONS');
+    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+    return res.sendStatus(204);
+  }
+  next();
+});
 // Suppress noisy Socket.IO probe requests from logs (no socket.io in this app)
 app.use(morgan('dev', {
   skip: (req) => req.url.startsWith('/socket.io')
